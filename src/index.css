@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 50%;
+
+    --accent: 24 95% 53%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 240 10% 4%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 10% 4%;
+
+    --border: 240 6% 15%;
+    --input: 240 6% 15%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.875rem;
+
+    /* Dynamic design tokens */
+    --gradient-brand: linear-gradient(135deg, hsl(24 95% 53%), hsl(38 95% 55%));
+    --gradient-brand-subtle: linear-gradient(135deg, hsl(24 95% 53% / 0.15), hsl(38 95% 55% / 0.05));
+    --gradient-dark: linear-gradient(180deg, hsl(240 8% 9%), hsl(240 10% 4%));
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsl(24 95% 53% / 0.12), transparent 50%);
+    
+    --shadow-brand: 0 0 40px hsl(24 95% 53% / 0.15);
+    --shadow-card: 0 4px 24px hsl(240 10% 2% / 0.4);
+    --shadow-elevated: 0 16px 48px hsl(240 10% 2% / 0.5);
+    --shadow-glow: 0 0 60px hsl(24 95% 53% / 0.2);
+
+    --glass-bg: hsl(240 8% 7% / 0.85);
+    --glass-border: hsl(240 6% 20% / 0.5);
+
+    --sidebar-background: 240 8% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 0 0% 80%;
+    --sidebar-border: 240 6% 15%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: var(--gradient-glow);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border border-glass-border rounded-2xl;
+    background: var(--glass-bg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent font-bold;
+    background-image: var(--gradient-brand);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-brand);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .icon-badge {
+    @apply inline-flex items-center justify-center w-11 h-11 rounded-xl;
+    background: var(--gradient-brand-subtle);
+    border: 1px solid hsl(24 95% 53% / 0.2);
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden rounded-2xl border border-border bg-card p-6;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-32 h-32 pointer-events-none;
+    background: radial-gradient(circle at 100% 0%, hsl(24 95% 53% / 0.08), transparent 70%);
+  }
+
+  .brand-button {
+    @apply relative font-semibold text-primary-foreground px-6 py-3 rounded-xl overflow-hidden;
+    background: var(--gradient-brand);
+    box-shadow: var(--shadow-brand);
+    transition: all 0.3s ease;
+  }
+
+  .brand-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .brand-button::before {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(180deg, hsl(0 0% 100% / 0.15), transparent 50%);
+  }
+
+  .feature-card {
+    @apply relative rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-8;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .feature-card:hover {
+    @apply border-primary/30;
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-elevated), 0 0 40px hsl(24 95% 53% / 0.1);
+  }
+
+  .section-title {
+    @apply text-xs uppercase tracking-[0.2em] font-semibold text-primary mb-3;
+  }
+
+  .heading-display {
+    @apply text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.1];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-glow {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px hsl(24 95% 53% / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(24 95% 53% / 0.35); }
+}
